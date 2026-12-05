@@ -1,0 +1,106 @@
+[
+  {
+    "module": "blackoil/core.py",
+    "origin": "Seismic_NODSIM_V1.6/09_src/core/vendor/insim_blackoil/core.py",
+    "source_sha256": "8e684ab4ad5ac4cef757e6f9c8663362897a9e25297b415a3f57295b9c165d3a",
+    "module_sha256": "8e684ab4ad5ac4cef757e6f9c8663362897a9e25297b415a3f57295b9c165d3a",
+    "adaptation": "unchanged numerical source"
+  },
+  {
+    "module": "blackoil/pvt.py",
+    "origin": "Seismic_NODSIM_V1.6/09_src/core/vendor/insim_blackoil/pvt.py",
+    "source_sha256": "ae529f3f45f977186afc6c4541ce96a878e18abccef38f8a7dc8bcdf792be858",
+    "module_sha256": "ae529f3f45f977186afc6c4541ce96a878e18abccef38f8a7dc8bcdf792be858",
+    "adaptation": "unchanged numerical source"
+  },
+  {
+    "module": "blackoil/relperm.py",
+    "origin": "Seismic_NODSIM_V1.6/09_src/core/vendor/insim_blackoil/relperm.py",
+    "source_sha256": "e770076932b724d6149de0c78847d51c097802e3e188863c23db9cebdebc6bf0",
+    "module_sha256": "e770076932b724d6149de0c78847d51c097802e3e188863c23db9cebdebc6bf0",
+    "adaptation": "unchanged numerical source"
+  },
+  {
+    "module": "esmda.py",
+    "origin": "Seismic_NODSIM_V1.6/09_src/core/vendor/insim_exact/esmda.py",
+    "source_sha256": "ef5753269fe97809c0d7fc04cac54545e6b5d9193988c0edc283b5d765d9cea1",
+    "module_sha256": "ef5753269fe97809c0d7fc04cac54545e6b5d9193988c0edc283b5d765d9cea1",
+    "adaptation": "unchanged numerical source"
+  },
+  {
+    "module": "physics.py",
+    "origin": "Seismic_NODSIM_V1.2_实施/physics_solver.py",
+    "source_sha256": "bc18479c90b65398ed0c88d2759a68dcb52167df81d6da54ec2f66459438165d",
+    "module_sha256": "a30f9fcba5881118d25e66b531be22f9cb24619dcd24ba16173b31fbedc9f4b2",
+    "adaptation": "Package-local imports; original four-node synthetic model, controls and run_steps."
+  },
+  {
+    "module": "well_control.py",
+    "origin": "Seismic_NODSIM_模型改进_20261202/well_schedule.py",
+    "source_sha256": "8dda9253cc79247670710e195eba235d23c82aa2cc2558126405e4f91fa0ede2",
+    "module_sha256": "096e63612126368b99114a1422c03c8952485d47aa691f9343d4ef55c6080798",
+    "adaptation": "Keep actual ScheduledNetwork and run_schedule, remove path edits, global file output and driver. Fixed input schedule is in synthetic_cases.json."
+  },
+  {
+    "module": "fine_flow.py",
+    "origin": "Seismic_NODSIM_模型改进_20261202/benchmark_flow.py",
+    "source_sha256": "71f34d311bb356967072f04e19ba5281a6c8ac2afd8ddce6edcae1d17db3c9ed",
+    "module_sha256": "bdd2b834389cd9138b9ae9186fd1fc029f6461961e91c4c14712fd6964dafb4f",
+    "adaptation": "Keep finite-volume fine grid, boundary ports and original iterative reference solver."
+  },
+  {
+    "module": "schur.py",
+    "origin": "Seismic_NODSIM_模型改进_20261202/subgrid_flow.py",
+    "source_sha256": "78f03db0946b9ba73defc85829c635bd20dc6d77103e7b014843537a1e49fd3a",
+    "module_sha256": "24b63e4d745202459456885d6bd2851d9d286dc15bb5649d5a79514aba936391",
+    "adaptation": "Keep eliminate and trace_solve. File input and comparison are worker-owned."
+  },
+  {
+    "module": "fixture24.py",
+    "origin": "NODSIM_System_V1.0/handoff/08_历史规范/reference/fixture_baseline.py",
+    "source_sha256": "dcdba866acbfa37add983ab9a5560f2197fff6415d8fce5073959d79029b67e8",
+    "module_sha256": "3b87327294509a158d8cfde3527257ba6e705af86a1ea47683c4090346882719",
+    "adaptation": "Keep build on real raw samples. Output and reference verification use the worker contract."
+  },
+  {
+    "module": "static3d.py",
+    "origin": "Seismic_NODSIM_V1.2_实施/static_network.py",
+    "source_sha256": "90a7f3bd634e73c311712479d5d388dd910276d5694519c913199e4000070050",
+    "module_sha256": "2efe1de74eb2dd2f26c3652acc409bbb891369e738c804d5ba2425f5638d8e96",
+    "adaptation": "Existing full builder restricted to bounded tiles. Original union/find loops run as Python to avoid JIT cache writes, retaining stable IDs."
+  },
+  {
+    "module": "node_stats.py",
+    "origin": "Seismic_NODSIM_V1.2_实施/run_network.py",
+    "source_sha256": "6a0a51dde8714f6443dfcf5b96a5d8881b034dd2856a72ac8856301d937dcd2c",
+    "module_sha256": "36becfeeaf103d615d7f985c8941f01a11631ba764e0402deb7435a640b42606",
+    "adaptation": "node_stats with aligned local raw arrays instead of global cache reads."
+  },
+  {
+    "module": "face_features.py",
+    "origin": "Seismic_NODSIM_模型改进_20261202/contact_model.py",
+    "source_sha256": "8e7867c8b970fb201cd3af3aa8453589882b99bc453e95d0a7764e2c1dd78775",
+    "module_sha256": "5ec4f98a9a16505e44528d8f4e9337e65170c7a80dc4a154a7faf9145fe8400a",
+    "adaptation": "Retain directed-axis shared-face sums, valid/suspect counts and half-distance geometry. Local aligned arrays replace global reads."
+  },
+  {
+    "adapter_reference": "NODSIM_System_V1.0/handoff/04_参考程序/verify_sources.py",
+    "source_sha256": "f6a467473228e22ce9d77652ae2d7b98881807cb18e9a22c50b266e3dfdb5e6f"
+  },
+  {
+    "adapter_reference": "Seismic_NODSIM_V1.2_实施/run_solver_validation.py",
+    "source_sha256": "a8e19cc4ca369c548d27c4100177c2308ba7a4b2938e83fcf00c519ee20020b2"
+  },
+  {
+    "adapter_reference": "Seismic_NODSIM_模型改进_20261202/model.py",
+    "source_sha256": "51a0cf5bdf24a8e2a6e8942a8fa43c7da02e36341e4f4ae83b55e20792320314"
+  },
+  {
+    "adapter_reference": "Seismic_NODSIM_V1.2_实施/run_network.py",
+    "source_sha256": "6a0a51dde8714f6443dfcf5b96a5d8881b034dd2856a72ac8856301d937dcd2c"
+  },
+  {
+    "adapter_reference": "Seismic_NODSIM_模型改进_20261202/well_schedule.py",
+    "source_sha256": "8dda9253cc79247670710e195eba235d23c82aa2cc2558126405e4f91fa0ede2"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "groups",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "name",
+      "kind",
+      "ids",
+      "lower",
+      "upper",
+      "log_std"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kind": {
+        "enum": [
+          "PV",
+          "Tflow",
+          "Tex",
+          "WI"
+        ]
+      },
+      "ids": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "lower": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "upper": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "log_std": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    }
+  },
+  "minItems": 1
+}

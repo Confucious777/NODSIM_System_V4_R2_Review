@@ -1,0 +1,23 @@
+schema_version: '2.0-A-R1.1'
+inputs:
+  baseline_network: examples/yingmai/baseline_prior/network.json
+  baseline_ownership: examples/yingmai/baseline_prior/source_mapping.npz
+  baseline_path_audit: examples/yingmai/baseline_prior/parallel_path_audit.csv
+  source_geometry: examples/yingmai/builder_inputs/geometric_support.npz
+  completion_geometry: examples/yingmai/builder_inputs/open_completion_geometry.csv
+  well_tracks: examples/yingmai/builder_inputs/well_trajectory.csv
+  source_quality: examples/yingmai/builder_inputs/raw_data_quality.json
+nominal_radius_m: 500.0
+primary_role_counts: {C: 7, F: 10, Mv: 7}
+medium_interface_penalty: 25.0
+vug_pool_limit: 6
+remote_reservoir_limit: 3
+micro_test_max_voxels: 2
+carrier_experiment: {flow_states: 10, maximum_primary_units: 23, well_lobe_min_voxels: 500, vug_rank_weight: 1.0, pin_paths: true, additional_vug_pool_limit: 7}
+prior:
+  porosity_fraction: {C: 0.05, F: 0.001, Mv: 0.02}
+  permeability_mD: {flow: 10.0, exchange: 0.1}
+  WI_ref_per_contact_m: 0.01
+  reference_viscosity_cP: 1.0
+  viscosity_scaled_darcy_conversion: 0.085273
+  sensitivity_multiplier: [0.1, 10.0]

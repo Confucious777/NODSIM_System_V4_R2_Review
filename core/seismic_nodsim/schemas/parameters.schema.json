@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "parameters",
+  "type": "object",
+  "required": [
+    "physics",
+    "initial"
+  ],
+  "properties": {
+    "physics": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "gravity",
+            "disgas",
+            "vapoil"
+          ],
+          "properties": {
+            "gravity": {
+              "type": "boolean"
+            },
+            "disgas": {
+              "type": "boolean"
+            },
+            "vapoil": {
+              "type": "boolean"
+            },
+            "regions": {
+              "type": "object"
+            },
+            "pvt_tables": {
+              "type": "object"
+            },
+            "depth_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "depth_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "initial": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "pressure",
+            "sw",
+            "sg"
+          ],
+          "properties": {
+            "pressure": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "sw": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "sg": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "rs_fraction": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "multipliers": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "PV": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "Tflow": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "Tex": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "WI": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {}
+  },
+  "additionalProperties": false
+}

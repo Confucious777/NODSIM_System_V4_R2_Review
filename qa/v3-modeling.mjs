@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {base,openBrowser} from './browser.mjs';
+
+const output = process.argv[2] || 'evidence/v3-r1/modeling';
+const fixture = JSON.parse(await readFile('evidence/v3-r1/s03-browser/browser-run.json','utf8'));
+await mkdir(output,{recursive:true});
+const {browser} = await openBrowser();
+const page = await browser.newPage({viewport:{width:1600,height:1000}});
+page.setDefaultTimeout(7500);
+const report = {base,checks:{},issues:[]};
+page.on('pageerror', error => report.issues.push(error.message));
+const button=(name,root=page)=>root.getByRole('button',{name,exact:true});
+const label=(name,root=page)=>root.getByLabel(name,{exact:true});
+try {
+  await page.goto(`${base}/?project_id=yingmai#v3/10`);
+  if(await page.getByRole('button',{name:/登\s*录/}).isVisible()) await page.getByRole('button',{name:/登\s*录/}).click();
+  await label('当前模型版本').selectOption('yingmai-static');
+  await button('设置建网参数').click();
+  const builder=page.getByRole('dialog',{name:'通用地震建网设置'});
+  await label('建网候选策略',builder).selectOption('remote');
+  assert.ok(await label('远区等效储集上限',builder).isEnabled());
+  assert.ok(await button('提交通用建网',builder).isEnabled());
+  await page.screenshot({path:path.join(output,'10_builder.png')});
+  await button('取消',builder).click();
+  report.checks.builderEntry=true;
+  await page.evaluate(()=>{location.hash='#v3/17';});
+  await label('当前模型版本').selectOption(fixture.models.built);
+  await label('井与计算对象').selectOption('0');
+  await button('编辑网络物理参数').click();
+  const editor=page.getByRole('dialog',{name:'网络物理参数编辑'});
+  const value=label('新参数值',editor);
+  const original=Number(await value.inputValue());
+  await value.fill(String(original*1.1));
+  await button('添加到修改表',editor).click();
+  await button('撤销',editor).click();
+  assert.equal(Number(await value.inputValue()),original);
+  assert.equal(await button('撤销',editor).isDisabled(),true);
+  await button('重做',editor).click();
+  assert.equal(Number(await value.inputValue()),original*1.1);
+  assert.equal(await button('重做',editor).isDisabled(),true);
+  await page.screenshot({path:path.join(output,'17_undo_redo.png')});
+  await button('取消',editor).click();
+  report.checks.parameterDraft={model:fixture.models.built,undo:true,redo:true};
+  assert.deepEqual(report.issues,[]);
+  report.passed=true;
+} finally {
+  await writeFile(path.join(output,'report.json'),JSON.stringify(report,null,2));
+  await browser.close();
+}

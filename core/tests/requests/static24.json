@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-static24",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-static",
+  "operation": "build_network",
+  "engine_id": "yingmai.static24",
+  "engine_version": "1.0.0",
+  "data_kind": "real_index",
+  "inputs": [
+    {
+      "asset_id": "builtin.raw_roi24",
+      "role": "raw_roi24",
+      "sha256": "07b11e0eaa7595b7061b30071fe95cae94b342ebbbcd76d713d5e64ba34d3a7d"
+    }
+  ],
+  "config": {},
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

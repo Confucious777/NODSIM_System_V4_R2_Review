@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-static3d",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-static",
+  "operation": "build_network",
+  "engine_id": "yingmai.static3d",
+  "engine_version": "1.0.0",
+  "data_kind": "real_index",
+  "inputs": [
+    {
+      "asset_id": "builtin.aligned_volumes",
+      "role": "aligned_volumes",
+      "sha256": "23ffd54dd9a5b14cb37841cfd8d0bb6817102d28a8a3d0f6be178ab539fc4519"
+    },
+    {
+      "asset_id": "builtin.volume_registration",
+      "role": "volume_registration",
+      "sha256": "946bb56e00de9ce3e8aaaf13a6880cc30f0c57f459b4d9e61e6f85a0f420ee97"
+    }
+  ],
+  "config": {
+    "roi": "fault_track",
+    "block": 16
+  },
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "physics": {
+    "gravity": false,
+    "disgas": false,
+    "vapoil": false,
+    "rock_cr": 0.01,
+    "p_ref": 20.0,
+    "water_cr": 0.0,
+    "water_B_ref": 1.0,
+    "water_mu": 1.0,
+    "swc": 0.0,
+    "krw_end": 1.0
+  },
+  "initial": {
+    "pressure": 20.0,
+    "sw": 1.0,
+    "sg": 0.0
+  },
+  "provenance": "synthetic"
+}

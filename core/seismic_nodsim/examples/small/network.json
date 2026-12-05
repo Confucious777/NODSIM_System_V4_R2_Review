@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "budget": 1,
+  "units": {
+    "xyz": "m",
+    "PV": "m3",
+    "Tflow": "m3/(day*MPa)",
+    "Tex": "m3/(day*MPa)",
+    "WI": "m3/(day*MPa)"
+  },
+  "parameter_status": "synthetic",
+  "coordinate_status": "synthetic",
+  "nodes": [
+    {
+      "id": 0,
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "medium": "fracture",
+      "pv": 100.0,
+      "pv_by_medium": {
+        "fracture": 100.0
+      }
+    }
+  ],
+  "links": [],
+  "wells": [
+    "W"
+  ],
+  "completions": [
+    {
+      "id": "W:0",
+      "well": "W",
+      "node": 0,
+      "WI": 1.0,
+      "md_in": 0.0,
+      "md_out": 1.0
+    },
+    {
+      "id": "W:1",
+      "well": "W",
+      "node": 0,
+      "WI": 3.0,
+      "md_in": 1.0,
+      "md_out": 2.0
+    }
+  ],
+  "component_count": 1
+}

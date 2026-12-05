@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f2d3d" />
+    <title>登录 · 节点网络油藏数值模拟系统</title>
+    <link rel="icon" href="/assets/legacy-emblem.png" />
+    <link rel="stylesheet" href="./login.css" />
+    <script type="module" src="./login.js"></script>
+  </head>
+  <body>
+    <main class="login-stage">
+      <div class="login-layout">
+        <section class="login-intro" aria-label="平台介绍">
+          <div class="login-brand"><img src="/assets/legacy-emblem.png" width="56" height="56" alt="" /><span>NODSIM <strong>V4.0 R2</strong></span></div>
+          <p class="login-kicker">RESERVOIR SIMULATION</p>
+          <h1>节点网络油藏<br />数值模拟系统</h1>
+          <p class="login-description">从地震属性到缝洞网络，从几何证据到动态模拟。<br />在同一工作台中管理科研数据、模型版本与计算成果。</p>
+          <ul class="login-features">
+            <li><span>01</span><div><strong>原生数据与几何证据</strong><small>保留数据来源、原生索引与对象归属</small></div></li>
+            <li><span>02</span><div><strong>三维网络与科学计算</strong><small>连接建模、分析、拟合与成果追溯</small></div></li>
+          </ul>
+          <div class="login-local"><i></i>本地科研工作台 · 项目数据独立管理</div>
+        </section>
+        <section class="login-card" aria-label="登录平台">
+          <header class="login-heading">
+            <img class="login-emblem" src="/assets/legacy-emblem.png" width="52" height="52" alt="" />
+            <p class="login-card-kicker">WELCOME BACK</p>
+            <h2>登录系统</h2>
+            <p>使用本地工作站账号进入平台</p>
+          </header>
+          <form class="login-form" id="login-form" autocomplete="on">
+            <label class="login-label" for="username">用户名</label>
+            <div class="login-field">
+              <span class="login-user-icon" aria-hidden="true"></span>
+              <input id="username" name="username" type="text" autocomplete="username"
+                spellcheck="false" autocapitalize="none" value="admin" placeholder="请输入用户名"
+                aria-label="用户名" aria-describedby="login-error" />
+            </div>
+            <div class="login-password-label"><label class="login-label" for="password">密码</label><span>本地账号可留空</span></div>
+            <div class="login-field">
+              <span class="login-lock-icon" aria-hidden="true"></span>
+              <input id="password" name="password" type="password" autocomplete="off"
+                placeholder="请输入密码" aria-label="密码" />
+            </div>
+            <p id="login-error" role="alert" class="login-error"></p>
+            <button type="submit">登 录</button>
+            <p class="login-footnote"><span class="login-status-dot"></span>本地服务已连接 · 账号 admin</p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <noscript>启用 JavaScript 后即可登录工作台。</noscript>
+  </body>
+</html>

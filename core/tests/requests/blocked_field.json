@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-field-block",
+  "project_id": "yingmai",
+  "model_version_id": "field-candidate",
+  "operation": "simulate",
+  "engine_id": "synthetic.threephase_wells",
+  "engine_version": "1.0.0",
+  "data_kind": "field",
+  "inputs": [],
+  "config": {},
+  "gate_manifest_asset_id": "unverified"
+}

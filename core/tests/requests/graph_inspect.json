@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-graph_inspect",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-static",
+  "operation": "graph_inspect",
+  "engine_id": "yingmai.full_graph",
+  "engine_version": "1.0.0",
+  "data_kind": "real_index",
+  "inputs": [
+    {
+      "asset_id": "builtin.legacy_v13_archive",
+      "role": "legacy_v13_archive",
+      "sha256": "8a9bf1d53c6e610ef07cff5f789fc4a2af16b6bf924b4ebde71cc6d2ce2b28cf"
+    },
+    {
+      "asset_id": "builtin.contact_update_archive",
+      "role": "contact_update_archive",
+      "sha256": "4e5fde7a7e5654b0197b7010cbe439b2770f1981f0fa0b65025d527f1207119e"
+    }
+  ],
+  "config": {},
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

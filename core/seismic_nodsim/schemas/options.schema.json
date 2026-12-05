@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "options",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "dt": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "min_dt": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tol": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "max_newton": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "backend": {
+      "enum": [
+        "auto",
+        "cpu_dense",
+        "cpu_sparse",
+        "cuda_dense"
+      ]
+    },
+    "checkpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "restart": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stop_day": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "n2_tracer": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

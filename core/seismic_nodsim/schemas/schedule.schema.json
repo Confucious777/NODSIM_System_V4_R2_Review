@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "schedule",
+  "type": "object",
+  "required": [
+    "events",
+    "end_day"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "day",
+          "wells"
+        ],
+        "properties": {
+          "day": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wells": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "mode"
+              ],
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "shut",
+                    "produce_bhp",
+                    "produce_oil_rate",
+                    "produce_gas_rate",
+                    "produce_liquid_rate",
+                    "inject_water_bhp",
+                    "inject_water_rate",
+                    "inject_gas_bhp",
+                    "inject_gas_rate"
+                  ]
+                },
+                "target": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "bhp_limit": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "reference_depth_m": {
+                  "type": "number"
+                },
+                "n2_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "end_day": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "provenance": {}
+  }
+}

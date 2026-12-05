@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-well_controls",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-synthetic",
+  "operation": "simulate",
+  "engine_id": "synthetic.threephase_wells",
+  "engine_version": "1.0.0",
+  "data_kind": "synthetic",
+  "inputs": [
+    {
+      "asset_id": "builtin.synthetic_case",
+      "role": "synthetic_case",
+      "sha256": "0fb30f0419261d50849299edd80b2623e53059e16fd21ceb937958d7d2bc2925"
+    }
+  ],
+  "config": {
+    "dt_days": 0.2
+  },
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

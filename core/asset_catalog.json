@@ -1,0 +1,44 @@
+{
+  "legacy_v13_archive": {
+    "path": "handoff/07_原始交接资料/Seismic_NODSIM_V1.3_英买完整图件_轻量查看包.zip",
+    "role": "legacy_v13_archive",
+    "asset_id": "builtin.legacy_v13_archive",
+    "sha256": "8a9bf1d53c6e610ef07cff5f789fc4a2af16b6bf924b4ebde71cc6d2ce2b28cf",
+    "size_bytes": 68649023
+  },
+  "contact_update_archive": {
+    "path": "handoff/07_原始交接资料/英买_地震NODSIM_模型改进_20261202.zip",
+    "role": "contact_update_archive",
+    "asset_id": "builtin.contact_update_archive",
+    "sha256": "4e5fde7a7e5654b0197b7010cbe439b2770f1981f0fa0b65025d527f1207119e",
+    "size_bytes": 59670102
+  },
+  "raw_roi24": {
+    "path": "handoff/08_历史规范/fixtures/yingmai_roi24_raw.npz",
+    "role": "raw_roi24",
+    "asset_id": "builtin.raw_roi24",
+    "sha256": "07b11e0eaa7595b7061b30071fe95cae94b342ebbbcd76d713d5e64ba34d3a7d",
+    "size_bytes": 10436
+  },
+  "aligned_volumes": {
+    "path": "core_resources/aligned_rois.npz",
+    "role": "aligned_volumes",
+    "asset_id": "builtin.aligned_volumes",
+    "sha256": "23ffd54dd9a5b14cb37841cfd8d0bb6817102d28a8a3d0f6be178ab539fc4519",
+    "size_bytes": 8243195
+  },
+  "volume_registration": {
+    "path": "core_resources/aligned_rois.json",
+    "role": "volume_registration",
+    "asset_id": "builtin.volume_registration",
+    "sha256": "946bb56e00de9ce3e8aaaf13a6880cc30f0c57f459b4d9e61e6f85a0f420ee97",
+    "size_bytes": 6133
+  },
+  "synthetic_case": {
+    "path": "core_resources/synthetic_cases.json",
+    "role": "synthetic_case",
+    "asset_id": "builtin.synthetic_case",
+    "sha256": "0fb30f0419261d50849299edd80b2623e53059e16fd21ceb937958d7d2bc2925",
+    "size_bytes": 1323
+  }
+}

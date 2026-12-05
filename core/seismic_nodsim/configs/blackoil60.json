@@ -1,0 +1,11 @@
+{
+  "mode": "forward",
+  "scope": "synthetic",
+  "network": "../examples/yingmai/network/network.json",
+  "parameters": "../examples/blackoil60/parameters.json",
+  "schedule": "../examples/blackoil60/schedule.json",
+  "options": {
+    "dt": 1.0
+  },
+  "output": "../runs/blackoil60"
+}

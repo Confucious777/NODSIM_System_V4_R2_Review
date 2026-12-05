@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NODSIM result v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "operation",
+    "status",
+    "engine_version",
+    "data_kind",
+    "model_stage",
+    "artifacts",
+    "blockers",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "inspect_data",
+        "graph_inspect",
+        "build_network",
+        "refine_connectivity",
+        "reduce_network",
+        "parameterize",
+        "simulate",
+        "history_match",
+        "optimize"
+      ]
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "cancelled",
+        "blocked"
+      ]
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "data_kind": {
+      "enum": [
+        "real_index",
+        "synthetic",
+        "field"
+      ]
+    },
+    "model_stage": {
+      "enum": [
+        "index_only",
+        "static_candidate",
+        "synthetic_ready",
+        "physical_ready",
+        "not_applicable"
+      ]
+    },
+    "model_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "relative_path",
+          "sha256",
+          "size_bytes",
+          "data_kind"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data_kind": {
+            "enum": [
+              "real_index",
+              "synthetic",
+              "field",
+              "schematic"
+            ]
+          },
+          "units": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "coordinate_domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "reason"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "required_input": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

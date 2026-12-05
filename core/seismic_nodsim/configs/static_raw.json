@@ -1,0 +1,12 @@
+{
+  "mode": "static",
+  "scope": "synthetic",
+  "builder": {
+    "rebuild": true,
+    "recompute_source": true,
+    "config": "builder_r1.yaml",
+    "project_root": "..",
+    "source_config": "builder_source.yaml"
+  },
+  "output": "../runs/static_raw"
+}

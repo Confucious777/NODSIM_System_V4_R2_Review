@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-esmda",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-synthetic",
+  "operation": "history_match",
+  "engine_id": "synthetic.esmda",
+  "engine_version": "1.0.0",
+  "data_kind": "synthetic",
+  "inputs": [
+    {
+      "asset_id": "builtin.synthetic_case",
+      "role": "synthetic_case",
+      "sha256": "0fb30f0419261d50849299edd80b2623e53059e16fd21ceb937958d7d2bc2925"
+    }
+  ],
+  "config": {
+    "seed": 815,
+    "ensemble_size": 24,
+    "iterations": 4
+  },
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

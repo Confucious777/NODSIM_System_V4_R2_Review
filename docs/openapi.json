@@ -1,0 +1,4814 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NODSIM V2.0 计算准备平台",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "本机运行状态",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/capabilities": {
+      "get": {
+        "summary": "V1 兼容引擎注册契约",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/v2/capabilities": {
+      "get": {
+        "summary": "V2 平台和算法适配登记",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/v2/config-schema": {
+      "get": {
+        "summary": "V2 配置类型及参数约束",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/projects/{id}/v2-configs": {
+      "get": {
+        "summary": "新增或查询不可变 V2 配置",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "新增或查询不可变 V2 配置",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/v2-configs/{config_id}": {
+      "get": {
+        "summary": "V2 配置详情",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "config_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/projects/{id}/v2-export": {
+      "get": {
+        "summary": "导出 V2 配置、工作流、模型快照与项目资料",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows": {
+      "get": {
+        "summary": "项目计算准备工作流",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目计算准备工作流",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkflowRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/templates": {
+      "get": {
+        "summary": "工作流节点模板",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows/{id}": {
+      "get": {
+        "summary": "工作流详情、阶段和尝试",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/events": {
+      "get": {
+        "summary": "工作流事件",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after_seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/results": {
+      "get": {
+        "summary": "工作流成果与快照",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/export": {
+      "get": {
+        "summary": "工作流成果与快照",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workflows/{id}/cancel": {
+      "post": {
+        "summary": "取消工作流或重试未完成阶段",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{id}/resume": {
+      "post": {
+        "summary": "取消工作流或重试未完成阶段",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{id}/artifacts/{artifact_id}/download": {
+      "get": {
+        "summary": "下载已校验的阶段成果",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/models/{id}/edit-source": {
+      "get": {
+        "summary": "真实 ROI 编辑源和当前版本",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "namespace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/models/{id}/edit-drafts": {
+      "post": {
+        "summary": "建立未提交模型编辑草稿",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models/{id}/mappings": {
+      "get": {
+        "summary": "父子版本真实体素归属映射",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "namespace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "child_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/models/{id}/edit-history": {
+      "get": {
+        "summary": "版本审计事件及成果兼容性",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "namespace",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/edit-drafts/{id}": {
+      "get": {
+        "summary": "读取草稿及其最新预览",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/edit-drafts/{id}/preview": {
+      "post": {
+        "summary": "验证并预览编辑",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edit-drafts/{id}/commit": {
+      "post": {
+        "summary": "校验哈希并发布子版本",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edit-drafts/{id}/cancel": {
+      "post": {
+        "summary": "取消未提交的草稿",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects": {
+      "get": {
+        "summary": "项目与样例导入",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目与样例导入",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/import": {
+      "post": {
+        "summary": "从导出 ZIP 导入独立项目",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/zip": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}": {
+      "get": {
+        "summary": "详情及归档",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "patch": {
+        "summary": "详情及归档",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/assets": {
+      "get": {
+        "summary": "项目 assets",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 assets",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/configs": {
+      "get": {
+        "summary": "项目 configs",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 configs",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/decisions": {
+      "get": {
+        "summary": "项目 decisions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 decisions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/models": {
+      "get": {
+        "summary": "项目 models",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 models",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/scenarios": {
+      "get": {
+        "summary": "项目 scenarios",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 scenarios",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{id}/scopes": {
+      "get": {
+        "summary": "项目 scopes",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "项目 scopes",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/models/{id}/manifest": {
+      "get": {
+        "summary": "模型 manifest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/models/{id}/gate": {
+      "get": {
+        "summary": "模型 gate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/assets/{id}/validate": {
+      "post": {
+        "summary": "复核字节数、摘要及来源",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assets/{id}/download": {
+      "get": {
+        "summary": "登记原件",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/engineering/templates": {
+      "get": {
+        "summary": "工程表头与单位",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/engineering/templates/{role}": {
+      "get": {
+        "summary": "工程 CSV 表头模板",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/projects/{id}/export": {
+      "get": {
+        "summary": "项目快照 ZIP",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/projects/{id}/results": {
+      "get": {
+        "summary": "不可变产物",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "get": {
+        "summary": "查询或提交白名单任务",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      },
+      "post": {
+        "summary": "查询或提交白名单任务",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{id}": {
+      "get": {
+        "summary": "任务细节",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs/{id}/events": {
+      "get": {
+        "summary": "任务 events",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after_seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs/{id}/manifest": {
+      "get": {
+        "summary": "任务 manifest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs/{id}/artifacts": {
+      "get": {
+        "summary": "任务 artifacts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs/{id}/view": {
+      "get": {
+        "summary": "任务 view",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/jobs/{id}/cancel": {
+      "post": {
+        "summary": "任务 cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jobs/{id}/retry": {
+      "post": {
+        "summary": "任务 retry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/artifacts/{id}/download": {
+      "get": {
+        "summary": "带摘要的文件下载",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 描述",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/workspace-schemas": {
+      "get": {
+        "summary": "请求与产物 JSON Schema",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/catalog": {
+      "get": {
+        "summary": "科学数据 catalog",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/scene": {
+      "get": {
+        "summary": "科学数据 scene",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/nodes": {
+      "get": {
+        "summary": "科学数据 nodes",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/edges": {
+      "get": {
+        "summary": "科学数据 edges",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/node": {
+      "get": {
+        "summary": "科学数据 node",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/edge": {
+      "get": {
+        "summary": "科学数据 edge",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/vtp": {
+      "get": {
+        "summary": "科学数据 vtp",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/slice": {
+      "get": {
+        "summary": "科学数据 slice",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/histogram": {
+      "get": {
+        "summary": "科学数据 histogram",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/point": {
+      "get": {
+        "summary": "科学数据 point",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/voxel": {
+      "get": {
+        "summary": "科学数据 voxel",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/contact": {
+      "get": {
+        "summary": "科学数据 contact",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/dynamic": {
+      "get": {
+        "summary": "科学数据 dynamic",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/series": {
+      "get": {
+        "summary": "科学数据 series",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/measurements": {
+      "get": {
+        "summary": "科学数据 measurements",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/sources": {
+      "get": {
+        "summary": "科学数据 sources",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/export": {
+      "get": {
+        "summary": "科学数据 export",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/attribute": {
+      "get": {
+        "summary": "科学数据 attribute",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/compare": {
+      "get": {
+        "summary": "科学数据 compare",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/face": {
+      "get": {
+        "summary": "科学数据 face",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/model": {
+      "get": {
+        "summary": "科学数据 model",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    },
+    "/data/ownership": {
+      "get": {
+        "summary": "科学数据 ownership",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "attr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "axis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "node",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功，文件接口返回二进制，列表返回 items"
+          },
+          "409": {
+            "description": "资料或物理门禁阻塞"
+          },
+          "422": {
+            "description": "输入校验失败"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoreRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "NODSIM job request v1",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "job_id",
+          "project_id",
+          "engine_id",
+          "engine_version",
+          "operation",
+          "data_kind",
+          "inputs",
+          "config"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "model_version_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scenario_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "engine_id": {
+            "type": "string"
+          },
+          "engine_version": {
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "inspect_data",
+              "graph_inspect",
+              "build_network",
+              "refine_connectivity",
+              "reduce_network",
+              "parameterize",
+              "simulate",
+              "history_match",
+              "optimize"
+            ]
+          },
+          "data_kind": {
+            "enum": [
+              "real_index",
+              "synthetic",
+              "field"
+            ]
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "asset_id",
+                "role",
+                "sha256"
+              ],
+              "properties": {
+                "asset_id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "config": {
+            "type": "object"
+          },
+          "gate_manifest_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_limits": {
+            "type": "object",
+            "properties": {
+              "max_threads": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "memory_mb": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "CoreResult": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "NODSIM result v1",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "job_id",
+          "operation",
+          "status",
+          "engine_version",
+          "data_kind",
+          "model_stage",
+          "artifacts",
+          "blockers",
+          "metrics"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "inspect_data",
+              "graph_inspect",
+              "build_network",
+              "refine_connectivity",
+              "reduce_network",
+              "parameterize",
+              "simulate",
+              "history_match",
+              "optimize"
+            ]
+          },
+          "status": {
+            "enum": [
+              "succeeded",
+              "failed",
+              "cancelled",
+              "blocked"
+            ]
+          },
+          "engine_version": {
+            "type": "string"
+          },
+          "data_kind": {
+            "enum": [
+              "real_index",
+              "synthetic",
+              "field"
+            ]
+          },
+          "model_stage": {
+            "enum": [
+              "index_only",
+              "static_candidate",
+              "synthetic_ready",
+              "physical_ready",
+              "not_applicable"
+            ]
+          },
+          "model_version_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "relative_path",
+                "sha256",
+                "size_bytes",
+                "data_kind"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "relative_path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "data_kind": {
+                  "enum": [
+                    "real_index",
+                    "synthetic",
+                    "field",
+                    "schematic"
+                  ]
+                },
+                "units": {
+                  "type": [
+                    "string",
+                    "object",
+                    "null"
+                  ]
+                },
+                "coordinate_domain": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "reason"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "required_input": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkflowRequest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "NODSIM V2 workflow draft (proposal, API not implemented)",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "project_id",
+          "workflow_id",
+          "stages"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0-workflow"
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "workflow_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "stage_id",
+                "operation",
+                "engine_id",
+                "engine_version",
+                "data_kind",
+                "depends_on",
+                "inputs",
+                "config",
+                "expected_roles"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "stage_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operation": {
+                  "enum": [
+                    "inspect_data",
+                    "graph_inspect",
+                    "build_network",
+                    "refine_connectivity",
+                    "reduce_network",
+                    "parameterize",
+                    "simulate",
+                    "history_match",
+                    "optimize"
+                  ]
+                },
+                "engine_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "engine_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "data_kind": {
+                  "enum": [
+                    "real_index",
+                    "synthetic",
+                    "field"
+                  ]
+                },
+                "depends_on": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "role",
+                          "asset_id",
+                          "sha256"
+                        ],
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "asset_id": {
+                            "type": "string"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "role",
+                          "from_stage",
+                          "output_role"
+                        ],
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "from_stage": {
+                            "type": "string"
+                          },
+                          "output_role": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "config": {
+                  "type": "object"
+                },
+                "expected_roles": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

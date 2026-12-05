@@ -1,0 +1,42 @@
+{
+  "mode": "integrated",
+  "scope": "synthetic",
+  "network": "../examples/history96/network.json",
+  "parameters": "../examples/history96/parameters.json",
+  "control_table": {
+    "path": "../examples/history96/controls.xlsx",
+    "sheet": "controls"
+  },
+  "start_date": "2000-01-01",
+  "end_date": "2000-04-06",
+  "history_end_date": "2000-03-13",
+  "observations": {
+    "production": "../examples/history96/production.csv",
+    "pressure": "../examples/history96/pressure.csv"
+  },
+  "groups": "../examples/history96/groups.json",
+  "options": {
+    "dt": 2.0,
+    "min_dt": 1e-05,
+    "tol": 2e-10,
+    "max_newton": 28
+  },
+  "fit": {
+    "workers": 8,
+    "members": 40,
+    "alphas": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "seed": 81605,
+    "sensitivity_threshold_sigma": 0.2,
+    "persistent_pool": true
+  },
+  "scientific_figures": {
+    "truth_case": "../examples/history96",
+    "trajectories": "../examples/yingmai/builder_inputs/well_trajectory.csv"
+  },
+  "output": "../runs/history96"
+}

@@ -1,0 +1,33 @@
+# V2.0-A nominal seismic screening and provisional physical priors
+schema_version: '2.0-A.1'
+geometry_tile_cells: 48
+geometry_support_m: [15.0, 15.0, 4.0]
+gap_policy: six_face_contact_only
+conditional_shared_depth_datum: true
+radius_candidates_m: [100, 200, 300, 500, 800, 1000]
+preferred_radius_m: 500
+candidate_budgets: [10, 20, 24, 25, 26, 27, 28, 32, 40, 60, 80, 100]
+near_cavity_min_voxels: 1000
+partition_cross_medium_cost: 3.0
+thresholds:
+  cavity_min: 0.0000101
+  vug_min: 0.0000101
+  fracture_high: 0.01
+  fracture_joint: 0.005
+  fault_joint: 0.25
+provisional_parameters:
+  porosity_fraction: {C: 0.05, F: 0.001, Mv: 0.02}
+  permeability_mD: {flow: 10.0, exchange: 0.1}
+  WI_per_contact_m: 0.01
+  sensitivity_multiplier: [0.1, 10.0]
+
+# Paths resolve from this configuration file. Set them to the audited source data.
+seismic_sources:
+  cache_dir: ../external/seismic_cache
+  completion_voxel_segments: ../external/all_completion_voxel_segments.csv
+  well_trajectory: ../external/well_trajectory_check.csv
+  attribute_statistics: ../external/raw_attribute_statistics.csv
+  header_geometry: ../external/raw_header_and_geometry.csv
+  attribute_definitions: ../external/raw_attribute_definitions.csv
+  welltrack_source: ../external/2-8_WELLTRACK.inc
+  schedule_source: ../external/2-8_SCHEDULE.inc

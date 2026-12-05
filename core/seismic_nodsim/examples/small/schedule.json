@@ -1,0 +1,15 @@
+{
+  "end_day": 2.0,
+  "events": [
+    {
+      "day": 0.0,
+      "wells": {
+        "W": {
+          "mode": "inject_water_rate",
+          "target": 0.25
+        }
+      }
+    }
+  ],
+  "provenance": "synthetic"
+}

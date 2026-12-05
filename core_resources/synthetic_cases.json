@@ -1,0 +1,19 @@
+{
+  "well_schedule": {
+    "sample_id": "well_schedule", "model": "synthetic four-node C1/F1/M1/C2 common-datum black oil",
+    "end_day": 1.3, "dt_days": 0.2,
+    "completions": {"I": [[0, 3.0], [1, 2.0]], "P": [[1, 3.0], [2, 2.0]]},
+    "events": [
+      {"day": 0.0, "wells": [{"well": "I", "control": "inject_water_rate", "target": 2.0, "bhp_limit": 22.0}, {"well": "P", "control": "produce_liquid_rate", "target": 0.3, "bhp_limit": 18.0}]},
+      {"day": 0.35, "wells": [{"well": "I", "control": "inject_water_rate", "target": 20.0, "bhp_limit": 20.35}, {"well": "P", "control": "produce_liquid_rate", "target": 10.0, "bhp_limit": 19.92}]},
+      {"day": 0.72, "wells": [{"well": "I", "control": "shut", "target": 0}, {"well": "P", "control": "shut", "target": 0}]},
+      {"day": 0.95, "wells": [{"well": "I", "control": "inject_gas_rate", "target": 10.0, "bhp_limit": 22.0}, {"well": "P", "control": "produce_bhp", "target": 19.85}]}
+    ]
+  },
+  "pressure_drop": {
+    "sample_id": "pressure_drop", "model": "synthetic four-node C1/F1/M1/C2 black oil",
+    "truth_multiplier": 0.62, "time_step_days": 0.4, "fit_steps": 3, "holdout_steps": 2,
+    "prior_log_mean": 0.32, "prior_log_sd": 0.33, "observation_sd_mpa": 0.002,
+    "multiplier_bounds": [0.2, 4.0], "seed": 815, "ensemble_size": 24, "iterations": 4
+  }
+}

@@ -1,0 +1,51 @@
+# Data hub integration contract · v1
+
+Import `dispatch` from `datahub.api`. Pass the exact route with `/api/v1` removed and a flat string query dict. A successful read returns a JSON object or `(bytes, content_type)`. An unknown route raises `KeyError`. An invalid query, unavailable native location or unknown object raises `ValueError` (HTTP 400/422). Routes are read-only and use fixed identifiers. All integers below are decimal.
+
+## First integration calls
+
+| Route | Query and result |
+|---|---|
+| `/data/catalog` | `attributes`, `models`, `rois`, `views`, `examples`, `sources`, `dynamic`, `series`, `gate`, `counts`. Each attribute has `id` (`D,F,C,V,P,M,I,R`), `name`, native `shape`, `origin`, `fixed` and availability. Each model has `id`, `roi`, `block`, `counts`. |
+| `/data/scene` | `view=network\|seismic\|units\|contacts\|dynamic\|fine\|coarse`. Optional `model`, `roi=central\|fault_track\|cave_peak\|full`, display `limit` (primitive budget), `attr`, `axis`, `index`, `node`, `edge`, `kind`, `step`, `case`. Every view has a source-selected default. `fine` selects block 8 (`__baseline`), `coarse` selects block 16 (`__block16`) on the same ROI. `network` defaults to `full__block16`. `dynamic` defaults to `fault_track`, `case=transient`, `step=0`. |
+| `/data/nodes`, `/data/edges` | `model` (default `full__block16`), `offset` (0), `limit` (50, max 500), exact `id`, `kind`; for edges `node` (either endpoint), `src`, `dst`; for nodes `component`. Return `{model,total,offset,limit,items}`. |
+| `/data/node`, `/data/edge` | `model`, `id` e.g. `3` or `flow:137461`. Return source fields, counts and provenance. Edge `attributes` contains both sides, means and coverage for eight attributes when available. |
+| `/data/vtp` | `model`, returns original complete VTP bytes. |
+| `/data/slice` | `attr=D\|F\|C\|V\|P\|M\|I\|R`, `axis=inline\|crossline\|horizontal`, `index` (native IL or XL line number, or zero-based k), `rows`, `cols` (bounded display sampling). Returns `rows`, `cols` containing actual axis coordinates, 2D numeric `values`, full `shape`, `source`, `index`, `fixed`, display range. |
+| `/data/histogram`, `/data/point` | Histogram `attr` returns full source bin `bins` and `stats`. Point `attr,il,xl,k` returns native raw `value`, QC and source. For each cube use its own native grid. |
+| `/data/voxel`, `/data/contact` | `model,il,xl,k` returns exact label/owner and class. `model,id=flow:1` returns source endpoints, by-axis face counts, side summaries and bounded exact shared faces. |
+| `/data/dynamic` | `roi,case=steady\|transient,step` (0-based) returns `times`, frame `node_pressure_star`, `edge_flux_star`, endpoint order and `n_flow`. `node` or `edge` requests that object's series over all times. |
+| `/data/series`, `/data/measurements` | `series?name=history\|well` returns actual synthetic CSV columns and typed `rows`. Measurements return observed comparison rows from the supplied experiments. |
+| `/data/sources`, `/data/export` | Immutable, paged asset registry with `id`, hash/provenance and byte length. `export?id=...` reads registered bytes only. Large native assets use `offset` and `length` (up to 8 MiB per read). `vtp` is a separate whole-file download. |
+
+## Scene picking and coordinates
+
+`{view,model,layers:[{name,primitive,kind,namespace,xyz,ids,color|colors}],domain,source,counts}`. `primitive` is `points`, `lines`, or `triangles`. `xyz` is a flat array in native **[XL,IL,k]** order. k increases downwards. `ids` has one entry per primitive. `colors`, where present, contains RGB in [0,1] per vertex. `domain="native_index"`. `source` is provenance text. Counts distinguish displayed primitives from source totals. Layers use their model/asset id as `namespace`. Node IDs are 1-based integers; edge IDs are strings `flow:N` or `exchange:N` with independent 1-based source rows. A local ID belongs only to its model. Per-voxel picks use native `il,xl,k`. Shared face picks additionally identify the original face axis. Model geometry is an index-domain result. The shipped pressure/flux arrays use dimensionless p*, q*, t*. Synthetic series have a separate data kind. Unknown or absent quantities are JSON `null`.
+
+The generated index lives under `datasets/datahub-v1/`. Build or validate with `python -m datahub.build` from the project root. This package has no server dependency. This file is the integration channel for additions and measured checks.
+
+### Picking, source access and comparison
+
+- Use `/data/face?model=...&id=...` with a contact-face pick ID `flow:N|IL|il,xl,k` (`XL` or `k` are also valid). The lower-index voxel and axis identify a unique face. The response includes both endpoint labels, their native coordinates and both sets of eight raw values. A `voxel` layer pick ID is `il,xl,k` and resolves through `/data/voxel`. Its `raw` dictionary preserves suspect microfracture samples. Each entry reports the native sample index. `masks` follows the source thresholds and actual class priority.
+- `/data/ownership?model=...&id=...&offset=0&limit=100` pages exact owned voxel coordinates in IL, XL, k order. Optional `other` gives counted intersections with the other model's labels on the same ROI. `/data/model?model=...` returns the complete model metadata and recorded metrics. `/data/compare?model=...&other=...` returns the two same-ROI models. The eight namespaces combine `full`, `central`, `fault_track`, `cave_peak` with `__baseline` (8) and `__block16` (16).
+- `scene` accepts `limit=1..18000` (default 3600). `network`, `fine`, `coarse`, and `dynamic` accept a `kind` layer filter. Optional `node` or `edge` places the selected primitive into the sampled layer if its type is visible and receives budget. A line pick keeps its original source-edge key. For paired scenes use `roi`, `domain`, `axes` and `zMode`. Pressure and signed flux use ranges over all saved steps of the chosen run.
+- `/data/slice` accepts `row0,row1,col0,col1` as inclusive native coordinates. `rows` and `cols` choose 1–256 samples per dimension. To retrieve exact consecutive samples, request a window no larger than 256 × 256 with matching dimensions. Point and slice queries accept `source=auto|fixed|cache|segy`. Fixed-archive points must lie on an original plane. `histogram.bins` covers the source volume. Microfracture negative anomalies retain finite float64 raw values and an explicit QC flag.
+- `/data/sources?id=...` returns one immutable source record. `prefix`, `search`, `offset`, `limit` browse the registry. Read a registered source with `/data/export?id=...`, adding `offset` and `length` for large files. The SHA is over the original file bytes, including NPY headers. Cache records also include the audited SHA of the array payload. Code, archive member names and disk paths never become routes.
+- `python -m datahub.export "legacy/03_static_network/network.vtp"` writes a verified native file under `datasets/datahub-v1/exports/<sha256>/`. Any registered source ID works. Only this explicitly invoked local export writes files. Reads through `dispatch` are side-effect free.
+- `/data/measurements?name=schur|comparison|errors|conservation|face_checks|candidates|object_traces|raw_samples|figures` returns original columns, typed rows, source ID and pagination. Filters use actual column names such as `roi,block,axis,mode,exchange_trial_ratio`. `schur` includes source-recorded times and errors. The frame files correspond to block 16, k-axis forcing and exchange trial ratio 0.1. `/data/series?name=history|well` preserves holdout flags, event boundaries and missing shut-well BHP.
+
+### Verified integration examples
+
+All seven representative scenes are available through `dispatch`. Default local contact IDs are `fault_track__block16 / flow:278` and `fault_track__block16 / exchange:188`. Source trace examples include `cave_peak__block16 / node 3`, `fault_track__block16 / node 558`, and `full__block16 / flow:137461`. That full-field edge joins nodes 271994 and 273392 on 959 faces. Node, edge and voxel picks resolve inside the layer namespace.
+
+The initial import verifies source SHA-256, native NPY payload SHA, source graph and interface order, and voxel ownership. It publishes the index atomically. Optional native originals are discovered at the delivered sibling directories relative to the project. Rebuild after replacing source files or moving to a layout with different native availability. The three compact ROI attribute crops and every ROI interface remain queryable from the generated index. The approved local SHA receipts are reused when size and modification time match. HTTP requests never scan an entire native cube to answer a point or display sample.
+
+### Verification and reproducibility
+
+`/data/attribute?attr=D` returns original grid metadata, raw header-domain declarations and coordinate registration. `/data/measurements?name=runtime` returns timings and regression results for the current index generation.
+
+From the project directory, `python -m datahub.build` ingests the formal sources and generates the numeric index. Use `python -m datahub.build --rehash-native` to read and hash all native files again. `python -m unittest datahub.test_datahub datahub.test_evidence` runs the source regressions. `python -m datahub.measure` runs those tests and measures each scene in a fresh dispatcher process. Python and NumPy are required. The measurement tool uses psutil for process memory when available.
+
+The delivered index has eight models and 780 registered source records. The eight native SEG-Y files contain 2,551,451,576 source values. All six ROI label grids account for 1,990,656 cells. The independent face-count tests covered 10,533 edges and 65,566 shared faces across both block sizes. The six dynamic files contain 21 frames. Synthetic well control contains 16 event rows and history matching contains five observations. The Schur measurement table contains 252 rows with original solver and reference elapsed times.
+
+`datasets/datahub-v1/measurements.json` records per-scene dispatch time, JSON encoding time, primitive counts, source hashes and test output. `datasets/datahub-v1/FILES.txt` lists each changed source or generated deliverable. The complete VTP disk export has 37,282,122 bytes and SHA-256 `8e1d17a9afea0a42bf7b7259470a81173e7982912028a4a983713855c79339b5`.

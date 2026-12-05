@@ -1,0 +1,11 @@
+{
+  "mode": "forward",
+  "scope": "synthetic",
+  "network": "../examples/small/network.json",
+  "parameters": "../examples/small/parameters.json",
+  "schedule": "../examples/small/schedule.json",
+  "options": {
+    "dt": 0.5
+  },
+  "output": "../runs/small"
+}

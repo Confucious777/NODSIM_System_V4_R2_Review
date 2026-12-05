@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { compatibleParameters, pairedParameterRecords, parameterValues } from '../web/v3-model-comparison.js';
+
+const nodes={0:{id:0,role:'C',xyz:[0,0,0],pv:10},1:{id:1,role:'F',xyz:[1,1,1],pv:11}};
+const flow={a:0,b:1,type:'flow',Tflow:5,Tex:0};
+const exchange={a:0,b:1,type:'exchange',Tflow:0,Tex:2};
+const completion={id:'W:1',well:'W',node:0,xyz_in:[0,0,0],xyz_out:[0,0,1],md_in:4,md_out:5,WI:0.2};
+const objects={...nodes,'flow:0:1':flow,'exchange:0:1':exchange,'W:1':completion};
+const model={id:'left',dataset:'seismic_nodsim',project_id:'project',data_kind:'real_index',scope_id:'scope',
+  coordinate_status:'nominal_same_datum_unverified',coordinate_domain:'nominal_m'};
+const scene={domain:'nominal_m',zMode:'native-k',axes:['X (m)','Y (m)','Z (m)']};
+const left={model,scene,objects};
+const right={model:{...model,id:'right'},scene,objects:structuredClone(objects)};
+assert.deepEqual([...parameterValues(objects,'Tflow').keys()],['flow:0:1']);
+assert.deepEqual([...parameterValues(objects,'Tex').keys()],['exchange:0:1']);
+assert.deepEqual([...parameterValues(objects,'WI').keys()],['W:1']);
+assert.equal(compatibleParameters(left,right),true);
+assert.equal(compatibleParameters(left,{...right,model:{...right.model,data_kind:'synthetic'}}),true);
+assert.equal(compatibleParameters(left,left),false);
+assert.equal(compatibleParameters(left,{...right,model:{...right.model,scope_id:'other'}}),false);
+assert.equal(compatibleParameters(left,{...right,scene:{...scene,domain:'native_index'}}),false);
+assert.equal(compatibleParameters(left,{...right,model:{...right.model,project_id:'other'}}),false);
+assert.deepEqual(pairedParameterRecords(left,right,'WI').pairs,['W:1']);
+right.objects['W:1'].node=1;
+assert.deepEqual(pairedParameterRecords(left,right,'WI').pairs,[]);
+right.objects['0'].pv=null;
+const missing=pairedParameterRecords(left,right,'pv');
+assert.deepEqual(missing.pairs,['1']);
+assert.deepEqual(missing.firstOnly,['0']);
+assert.equal(missing.second.get('0'),undefined);
+console.log('Verified typed coefficients, coordinate compatibility, completion host and missing-value handling.');

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NODSIM job request v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "project_id",
+    "engine_id",
+    "engine_version",
+    "operation",
+    "data_kind",
+    "inputs",
+    "config"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "model_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scenario_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "engine_id": {
+      "type": "string"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "inspect_data",
+        "graph_inspect",
+        "build_network",
+        "refine_connectivity",
+        "reduce_network",
+        "parameterize",
+        "simulate",
+        "history_match",
+        "optimize"
+      ]
+    },
+    "data_kind": {
+      "enum": [
+        "real_index",
+        "synthetic",
+        "field"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "role",
+          "sha256"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "config": {
+      "type": "object"
+    },
+    "gate_manifest_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resource_limits": {
+      "type": "object",
+      "properties": {
+        "max_threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_mb": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "scientific_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_job_id": {
+          "type": "string",
+          "pattern": "^job-[0-9a-f]{16}$"
+        },
+        "roles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "field_review_key": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "roles"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "source_job_id"
+          ]
+        },
+        {
+          "required": [
+            "field_review_key"
+          ]
+        }
+      ]
+    },
+    "reviewed_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

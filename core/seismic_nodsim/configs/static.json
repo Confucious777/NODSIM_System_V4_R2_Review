@@ -1,0 +1,10 @@
+{
+  "mode": "static",
+  "scope": "synthetic",
+  "builder": {
+    "rebuild": true,
+    "config": "builder_r1.yaml",
+    "project_root": ".."
+  },
+  "output": "../runs/static"
+}

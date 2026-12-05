@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "integration",
+  "type": "object",
+  "required": [
+    "mode"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "static",
+        "forward",
+        "history",
+        "predict",
+        "integrated"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "synthetic",
+        "field"
+      ]
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1
+    },
+    "network": {
+      "type": "string",
+      "minLength": 1
+    },
+    "builder": {
+      "type": "object"
+    },
+    "parameters": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schedule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_table": {},
+    "injection_table": {},
+    "observations": {
+      "type": "object"
+    },
+    "history_end": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "history_end_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "options": {
+      "type": "object"
+    },
+    "fit": {
+      "type": "object"
+    },
+    "field_evidence": {
+      "type": "object"
+    }
+  }
+}

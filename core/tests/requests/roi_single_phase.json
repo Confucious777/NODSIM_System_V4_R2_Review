@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "job_id": "smoke-roi_single_phase",
+  "project_id": "yingmai",
+  "model_version_id": "yingmai-static",
+  "operation": "simulate",
+  "engine_id": "yingmai.roi_single_phase",
+  "engine_version": "1.0.0",
+  "data_kind": "real_index",
+  "inputs": [
+    {
+      "asset_id": "builtin.legacy_v13_archive",
+      "role": "legacy_v13_archive",
+      "sha256": "8a9bf1d53c6e610ef07cff5f789fc4a2af16b6bf924b4ebde71cc6d2ce2b28cf"
+    }
+  ],
+  "config": {
+    "roi": "fault_track",
+    "axis": "k",
+    "block": 16,
+    "mode": "transient",
+    "exchange_ratio": 0.1
+  },
+  "resource_limits": {
+    "max_threads": 1,
+    "memory_mb": 2048
+  }
+}

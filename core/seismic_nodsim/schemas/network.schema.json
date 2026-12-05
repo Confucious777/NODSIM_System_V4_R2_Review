@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "network",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "budget",
+    "units",
+    "parameter_status",
+    "coordinate_status",
+    "nodes",
+    "links",
+    "wells",
+    "completions",
+    "component_count"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "budget": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "units": {
+      "type": "object"
+    },
+    "parameter_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinate_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "xyz",
+          "medium",
+          "pv",
+          "pv_by_medium"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "xyz": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "medium": {
+            "enum": [
+              "cavity",
+              "fracture",
+              "vug",
+              "matrix"
+            ]
+          },
+          "pv": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "pv_by_medium": {
+            "type": "object"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "Tflow",
+          "Tex"
+        ],
+        "properties": {
+          "a": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "b": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "Tflow": {
+            "type": "number",
+            "minimum": 0
+          },
+          "Tex": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "wells": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "completions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "node",
+          "well",
+          "WI",
+          "md_in",
+          "md_out"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "node": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "well": {
+            "type": "string",
+            "minLength": 1
+          },
+          "WI": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "md_in": {
+            "type": "number",
+            "minimum": 0
+          },
+          "md_out": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "xyz_in": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "xyz_out": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "component_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
